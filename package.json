@@ -1,0 +1,22 @@
+{
+  "name": "customer-zero-playbook",
+  "version": "1.0.0",
+  "description": "30-day sprint planner + micro CRM for founders stuck at zero customers",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "go-to-market",
+    "founder",
+    "playbook"
+  ],
+  "author": "ThalorLabs",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1",
+    "nanoid": "^5.1.6"
+  }
+}

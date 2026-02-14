@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Zero Playbook · ThalorLabs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer data-domain="customerzero.thalorlabs.com" src="https://plausible.io/js/script.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Backstory: Reddit founders are stuck at zero customers.</p>
+        <h1>Customer Zero Playbook</h1>
+        <p class="lede">
+          Drop in your product, target buyer and biggest blocker. We turn it into a 30‑day sprint with scripted outreach, interview prompts and live pipeline tracking so you can land the first paying customer faster.
+        </p>
+      </div>
+      <div class="hero-card">
+        <p class="hero-metric">30‑day sprint</p>
+        <p class="hero-note">Purpose-built for solo founders looping on "cool product, no conversions" feedback.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>1 · Set the context</h2>
+        <form id="context-form" class="grid">
+          <label>
+            Product name
+            <input type="text" name="product" placeholder="Example: LedgerLight" required />
+          </label>
+          <label>
+            One-line promise
+            <input type="text" name="promise" placeholder="Automated CFO-grade variance alerts" required />
+          </label>
+          <label>
+            Target buyer persona
+            <input type="text" name="persona" placeholder="VC-backed SaaS finance leads" required />
+          </label>
+          <label>
+            Primary pain you solve
+            <textarea name="pain" rows="2" placeholder="They miss churn inflection points until the board call"></textarea>
+          </label>
+          <label>
+            Adoption blocker you're hearing most
+            <select name="blocker">
+              <option value="risk">"Feels risky / need proof"</option>
+              <option value="budget">"No budget / come back later"</option>
+              <option value="noise">"Too many tools already"</option>
+              <option value="timing">"Timing is bad"</option>
+              <option value="other">Other / unsure</option>
+            </select>
+          </label>
+          <label>
+            Outreach channel you can lean on
+            <select name="channel">
+              <option value="email">Email</option>
+              <option value="dm">Twitter / LinkedIn DMs</option>
+              <option value="community">Communities / Slack</option>
+              <option value="events">IRL events</option>
+            </select>
+          </label>
+          <label>
+            # of live conversations last 14 days
+            <input type="number" name="convos" min="0" value="3" />
+          </label>
+          <label>
+            ACV target (USD)
+            <input type="number" name="acv" min="0" step="100" value="1200" />
+          </label>
+          <div class="actions">
+            <button type="submit" class="primary">Generate sprint</button>
+            <button type="reset" id="reset-btn" type="button">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" id="summary-panel">
+        <h2>2 · Sprint dashboard</h2>
+        <div id="summary" class="summary-grid"></div>
+      </section>
+
+      <section class="panel" id="plan-panel">
+        <h2>3 · 30-day execution map</h2>
+        <div id="plan"></div>
+      </section>
+
+      <section class="panel" id="scripts-panel">
+        <h2>4 · Outreach &amp; discovery scripts</h2>
+        <div id="scripts" class="scripts-grid"></div>
+      </section>
+
+      <section class="panel" id="tracker-panel">
+        <div class="panel-header">
+          <h2>5 · Micro pipeline tracker</h2>
+          <p>Log targets, tag their stage and export anytime. Stored locally so you can move fast without a CRM.</p>
+        </div>
+        <form id="tracker-form" class="tracker-form">
+          <input type="text" name="contact" placeholder="Founder @ ExampleCo" required />
+          <select name="stage">
+            <option value="new">New lead</option>
+            <option value="reached">Reached out</option>
+            <option value="booked">Call booked</option>
+            <option value="trial">Trial / concierge</option>
+            <option value="closed">Paid</option>
+          </select>
+          <input type="text" name="notes" placeholder="Next step" />
+          <button type="submit" class="primary">Add</button>
+        </form>
+        <div class="tracker-table-wrapper">
+          <table id="tracker-table">
+            <thead>
+              <tr>
+                <th>Contact</th>
+                <th>Stage</th>
+                <th>Notes</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel accent" id="subscribe-panel">
+        <div>
+          <h2>Stay in the loop</h2>
+          <p>We ship new playbooks (Pricing Calls, Beta Concierge, Win/Loss Engine). Drop your email to get them.</p>
+        </div>
+        <form id="subscribe-form" class="subscribe-form">
+          <input type="text" name="name" placeholder="Name" />
+          <input type="email" name="email" placeholder="Email" required />
+          <input type="text" name="blocker" placeholder="Biggest go-to-market blocker" />
+          <button type="submit" class="primary">Get updates</button>
+          <p id="subscribe-status" class="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built Feb 15, 2026 · ThalorLabs internal sprint tool. Email capture stored locally until deployed.</p>
+      <p><a href="https://github.com/ThalorLabs/customer-zero-playbook" target="_blank" rel="noreferrer">View source on GitHub</a></p>
+    </footer>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
